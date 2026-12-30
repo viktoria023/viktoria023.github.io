@@ -15,8 +15,11 @@ links:
     url: "https://www.linkedin.com/in/viktoria-brunner-3964a51bb/"
   - name: "Email"
     url: "mailto:viktoria.brunner@ndm.ox.ac.uk"
-  - name: "Twitter"
-    url: "https://twitter.com/ViktoriaBrunne1"
+  - name: "Bluesky"
+    url: "https://bsky.app/profile/vbrunner.bsky.social"
+  # Paste your profile address below, then remove the "#" signs to show the link:
+  # - name: "Google Scholar"
+  #   url: "https://scholar.google.com/citations?user=YOUR_ID"
 
 # --- Papers slideshow at the bottom of the page, shown in this order ---
 papersTitle: "Main publications"
