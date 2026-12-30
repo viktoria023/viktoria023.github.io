@@ -109,7 +109,7 @@
       "gene": "thrC gene",
       "resistance_status": "bacterial infection",
       "resistance_annotations": [
-        "Salmonella infections are normally not treated with antibiotics"
+        "Salmonella enterica infections are normally not treated with antibiotics"
       ],
       "source_file": "data/M_tuberculosis_H37Rv/rpoB_sequences.fasta",
       "notes": "Bacterial infection detected",
@@ -120,7 +120,7 @@
     {
       "id": "corona_virus",
       "species": "SARS-CoV-2",
-      "gene": "S (surface glycoprotein)",
+      "gene": "gene S (surface glycoprotein)",
       "resistance_status": "viral infection",
       "resistance_annotations": [
         "Antibiotics are not effective against viruses"
