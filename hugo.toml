@@ -23,3 +23,8 @@ disableKinds = ["taxonomy", "term", "rss"]
   name = "DNA Detective"
   url = "/dna-detective/"   # the game lives in static/dna-detective/
   weight = 3
+
+[[menus.main]]
+  name = "Blog"
+  url = "/blog/"   # any news
+  weight = 3
