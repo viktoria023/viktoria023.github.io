@@ -30,12 +30,15 @@
       button, select { font: inherit; color: inherit; }
       :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 
-      /* Website tabs */
-      .site-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 1.5rem; padding: 1.25rem max(1rem, (100% - 1120px) / 2); border-bottom: 1px solid #dddae0; background: #fff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-      .site-nav a { color: #1c1b1f; text-decoration: none; padding: 0.4rem 0; border-bottom: 2px solid transparent; }
-      .site-nav .corner { position: relative; left: max(0px, (100vw - 1120px) / 4); }
-      .site-nav .arrow { margin-left: 0.2em; font-size: 0.8em; }
-      .site-nav a:hover, .site-nav a[aria-current] { color: #8a1c6f; border-color: #8a1c6f; }
+      /* Website header: same sizes as in static/css/style.css, so it lines up with the other pages */
+      .site-header { --page-width: 55rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 1.25rem max(1.25rem, (100% - var(--page-width)) / 2 + 1.25rem); border-bottom: 1px solid #dddae0; background: #fff; font: 1.125rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .site-header .logo { margin-left: calc(-1 * max(0px, (100vw - var(--page-width)) / 2)); }
+      .site-header .logo img { display: block; width: 88px; height: 88px; }
+      .site-header nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+      .site-header nav a { color: #1c1b1f; text-decoration: none; padding: 0.4rem 0; border-bottom: 2px solid transparent; }
+      .site-header .corner { position: relative; left: max(0px, (100vw - var(--page-width)) / 4); }
+      .site-header .arrow { margin-left: 0.2em; font-size: 0.8em; }
+      .site-header nav a:hover, .site-header nav a[aria-current] { color: #8a1c6f; border-color: #8a1c6f; }
 
       /* Game frame */
       .game { width: min(1180px, 100% - 2rem); margin: 1.25rem auto; border: 4px solid var(--navy); background: #fff; }
@@ -169,12 +172,18 @@
     </style>
   </head>
   <body>
-    <nav class="site-nav" aria-label="Main">
+    <header class="site-header">
+      <a class="logo" href="/"><picture>
+        <source srcset="/images/rnap-still.png" media="(prefers-reduced-motion: reduce)" />
+        <img src="/images/rnap.webp" alt="Viktoria Brunner, home" width="88" height="88" />
+      </picture></a>
+      <nav aria-label="Main">
       <a href="/">Home</a>
       <a href="/blog/">Blog</a>
       <a href="/dna-detective/" aria-current="page">DNA Detective</a>
       <a href="/cv.pdf" class="corner" target="_blank" rel="noopener">CV<span class="arrow" aria-hidden="true">&#8599;&#65038;</span></a>
-    </nav>
+      </nav>
+    </header>
 
     <main class="game">
       <div class="top">
