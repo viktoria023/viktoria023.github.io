@@ -1,5 +1,9 @@
 <header>
-  <a class="logo" href="{{ "/" | relURL }}"><img src="{{ "images/logo.png" | relURL }}" alt="{{ site.Title }}, home" width="52" height="52"></a>
+  <a class="logo" href="{{ "/" | relURL }}"><picture>
+    {{- /* still picture for visitors who have animations turned off */ -}}
+    <source srcset="{{ "images/rnap-still.png" | relURL }}" media="(prefers-reduced-motion: reduce)">
+    <img src="{{ "images/rnap.webp" | relURL }}" alt="{{ site.Title }}, home" width="88" height="88">
+  </picture></a>
   <nav aria-label="Main">
     {{- $page := . }}
     {{- range site.Menus.main }}
