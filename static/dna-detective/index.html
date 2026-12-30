@@ -51,6 +51,7 @@
 
       /* Ward: the game board, drawn like the printed ward plan */
       .ward { display: grid; grid-template-columns: repeat(4, 1fr); margin: 1.25rem; border: 2px solid var(--wall); }
+      .ward:focus { outline: none; }
       .room { position: relative; padding: 0.7rem 0.4rem 2.4rem; border-right: 2px solid var(--wall); border-bottom: 2px solid var(--wall); }
       .room:nth-of-type(4n) { border-right: 0; }
       .room.lower { padding-bottom: 0.8rem; border-bottom: 0; border-top: 2px solid var(--wall); }
@@ -123,6 +124,10 @@
       .advice.right { border-color: var(--treatable); }
       .advice:empty { display: none; }
       .bonus { margin-top: 0.9rem; padding: 0.6rem 0.8rem; background: var(--yellow); font-weight: 500; }
+      .bonus .plain { margin-top: 0.5rem; }
+      .bonus .plain:hover { background: var(--navy); color: #fff; }
+      .pairing .corridor { min-height: 76px; background: var(--yellow); }
+      .bonus ul { margin-top: 0.3rem; }
       summary { cursor: pointer; font-weight: 600; color: var(--blue); }
       .small { font-size: 0.95rem; }
 
@@ -191,7 +196,7 @@
       </div>
 
       <div class="board">
-        <div id="ward" class="ward" role="group" aria-label="Hospital ward"></div>
+        <div id="ward" class="ward" tabindex="-1" role="group" aria-label="Hospital ward"></div>
 
         <div id="lab" class="lab">
           <section id="machine" class="machine" aria-label="DNA sequencer">
@@ -332,8 +337,12 @@
         julian: { drug: "cephalosporin", why: "No resistance was found, so the drug with few side effects and high effectiveness is the best choice." },
       };
 
+      // Bonus question: the two patients who probably share an infection
+      const bonusPair = ["bob", "charlie"];
+      const bonusWhy = "Bob and Charlie share a room, and their <em>E. coli</em> carry the same resistance mutation. One probably passed the infection on to the other.";
+
       const $ = (id) => document.getElementById(id);
-      const state = { db: null, sample: null, solved: new Map(), treated: new Set(), example: false, busy: false };
+      const state = { db: null, sample: null, solved: new Map(), treated: new Set(), example: false, busy: false, pair: null, bonusSolved: false };
       const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       /* ---------- Sequence matching ---------- */
@@ -490,7 +499,7 @@
       function drawWard() {
         let html = "";
         rooms.forEach((beds, index) => {
-          if (index === 4) html += `<div class="corridor"><span id="hint"></span></div>`;
+          if (index === 4) html += `<div class="corridor"><span id="hint" aria-live="polite"></span></div>`;
           html += `<section class="room${index > 3 ? " lower" : ""}">${door}<h2>Room ${index + 1}</h2><div class="beds">`;
           beds.forEach((id) => {
             const patient = patientSequences.find((entry) => entry.id === id);
@@ -513,14 +522,16 @@
           const id = bed.dataset.patient;
           const match = state.solved.get(id);
           const label = bed.querySelector(".found");
-          bed.setAttribute("aria-pressed", String(state.sample?.id === id));
+          bed.setAttribute("aria-pressed", String(state.pair ? state.pair.includes(id) : state.sample?.id === id));
           bed.querySelector(".name").classList.toggle("treated", state.treated.has(id));
           label.className = "found " + (match ? tone(match.resistance_status) : "");
           label.innerHTML = match ? shortName(match.species) : "";
         });
         $("progress-text").textContent = `${count} of ${total} patients treated`;
         $("pips").innerHTML = patientSequences.map((_, i) => `<i class="${i < count ? "done" : ""}"></i>`).join("");
-        $("hint").textContent = count === total
+        $("ward").classList.toggle("pairing", Boolean(state.pair));
+        if (state.pair) $("hint").innerHTML = pairMessage();
+        else $("hint").textContent = count === total
           ? "All patients treated. Well done, detective!"
           : state.solved.size ? "Click the next bed to collect a DNA sample." : "Click a numbered bed to collect a DNA sample.";
         $("search-btn").disabled = !state.sample || !state.db || state.busy;
@@ -538,6 +549,7 @@
           warn("There is no DNA in this sample. Paste a sequence with the letters A, C, G and T.");
           return false;
         }
+        if (!id) state.pair = null;
         state.sample = { id, name, sequence: cleanSequence };
         $("sample-title").textContent = `${name}: ${cleanSequence.length} DNA letters`;
         $("screen").innerHTML = cleanSequence.replace(/A+|C+|G+|T+|N+/g, (run) => `<span class="${run[0]}">${run}</span>`);
@@ -584,7 +596,7 @@
         const options = [...drugs.map((d) => d.name), NONE].map((drug) => `<option>${drug}</option>`).join("");
         return `<form id="treat" class="treat"><label for="drug">Choose a treatment for ${escapeHtml(name)}</label>
           <div><select id="drug" required><option value="">Select...</option>${options}</select><button class="plain" type="submit">Treat</button></div>
-          <p id="advice" class="advice"></p></form><p id="bonus" class="bonus" hidden>Bonus question: look at the ward and at what you found. Could one patient have passed an infection on to another?</p>`;
+          <p id="advice" class="advice"></p></form><div id="bonus" class="bonus" hidden></div>`;
       }
 
       function hintFor(id, choice) {
@@ -605,7 +617,68 @@
           ? `<strong>Correct!</strong> ${solutions[id].why}`
           : `<strong>Not quite.</strong> ${hintFor(id, choice)}`;
         $("bonus").hidden = state.treated.size < patientSequences.length;
+        $("bonus").innerHTML = bonusBox();
         return correct;
+      }
+
+      /* ---------- Bonus question: choose two beds on the ward ---------- */
+
+      const nameOf = (id) => patientSequences.find((entry) => entry.id === id).name;
+
+      function bonusBox() {
+        if (state.bonusSolved) return `<p><strong>Bonus solved!</strong> ${bonusWhy}</p>`;
+        return `<p><strong>Bonus question:</strong> one patient has probably passed an infection on to another. Which two patients are they?</p>
+          ${state.pair
+            ? "<ul><li>Which species did you find?</li><li>Are the bacteria resistant?</li><li>Where are the beds?</li></ul>"
+            : `<button id="bonus-btn" class="plain" type="button">Choose two beds</button>`}`;
+      }
+
+      function openPatient(id) {
+        const patient = patientSequences.find((entry) => entry.id === id);
+        loadSample(patient.id, patient.name, patient.sequence);
+      }
+
+      function showBonusOnly() {
+        state.pair = [];
+        clearLab(`<div class="bonus">${bonusBox()}</div>`);
+        refresh();
+      }
+
+      function startBonus() {
+        showBonusOnly();
+        if (innerWidth <= 1099) $("ward").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+        $("ward").focus({ preventScroll: true });
+      }
+
+      // Choosing a bed also shows that patient's lab report, with the question below it
+      function pickForBonus(id) {
+        if (state.pair.length === 1 && state.pair[0] === id) {
+          showBonusOnly();
+          return;
+        }
+        state.pair = state.pair.length === 1 ? [...state.pair, id] : [id];
+        if (isBonusPair()) state.bonusSolved = true;
+        openPatient(id);
+        if (state.pair.length === 2) document.querySelector(".corridor").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "nearest" });
+      }
+
+      const isBonusPair = () => state.pair?.length === 2 && bonusPair.every((id) => state.pair.includes(id));
+
+      function pairMessage() {
+        const [a, b] = state.pair;
+        if (!a) return "Who passed on an infection? Click two beds.";
+        if (!b) return `${nameOf(a)} and who else? Click a second bed.`;
+        if (isBonusPair()) return `<strong>Correct!</strong> ${bonusWhy}`;
+        return `<strong>Not quite.</strong> ${pairHint(a, b)} Click two other beds.`;
+      }
+
+      function pairHint(a, b) {
+        const [first, second] = [a, b].map((id) => state.solved.get(id));
+        const healthy = [a, b].find((id) => tone(state.solved.get(id).resistance_status) === "nothing");
+        if (healthy) return `${nameOf(healthy)} has no infection.`;
+        if (first.species !== second.species) return `${nameOf(a)} has ${shortName(first.species)}, but ${nameOf(b)} has ${shortName(second.species)}.`;
+        const resistant = tone(first.resistance_status) === "resistant" ? a : b;
+        return `Both have ${shortName(first.species)}, but only ${nameOf(resistant)}'s is resistant, and they are in different rooms.`;
       }
 
       /* ---------- Playing ---------- */
@@ -628,14 +701,20 @@
         refresh();
       }
 
-      function startAgain() {
-        state.solved.clear();
-        state.treated.clear();
+      function clearLab(report) {
         state.sample = null;
         warn("");
         $("sample-title").textContent = "DNA sequencer";
         $("screen").innerHTML = "<p>No sample loaded</p>";
-        $("report").innerHTML = "<p>Lab reports appear here.</p>";
+        $("report").innerHTML = report;
+      }
+
+      function startAgain() {
+        state.solved.clear();
+        state.treated.clear();
+        state.pair = null;
+        state.bonusSolved = false;
+        clearLab("<p>Lab reports appear here.</p>");
         refresh();
       }
 
@@ -660,17 +739,27 @@
       $("ward").addEventListener("click", (event) => {
         const bed = event.target.closest("button.bed");
         if (!bed || state.busy) return;
-        const patient = patientSequences.find((entry) => entry.id === bed.dataset.patient);
-        loadSample(patient.id, patient.name, patient.sequence);
+        if (state.pair && !isBonusPair()) {
+          pickForBonus(bed.dataset.patient);
+          return;
+        }
+        state.pair = null;
+        openPatient(bed.dataset.patient);
         if (innerWidth <= 1099) $("lab").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
       });
       $("search-btn").addEventListener("click", search);
+      $("report").addEventListener("click", (event) => {
+        if (event.target.closest("#bonus-btn")) startBonus();
+      });
       $("report").addEventListener("submit", (event) => {
         event.preventDefault();
         const { id } = state.sample;
         const choice = $("drug").value;
         if (choice === solutions[id].drug) state.treated.add(id);
-        else state.treated.delete(id);
+        else {
+          state.treated.delete(id);
+          state.pair = null;
+        }
         giveAdvice(id, choice);
         refresh();
       });
