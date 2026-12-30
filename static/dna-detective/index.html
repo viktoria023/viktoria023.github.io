@@ -352,6 +352,10 @@
           flex-direction: column;
         }
       }
+      /* Game logo: "multiply" lets the panel colour show through its white background */
+      .game-logo { margin: 0; line-height: 0; }
+      .game-logo img { width: min(100%, 380px); height: auto; mix-blend-mode: multiply; }
+
       /* Website tabs */
       .site-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 1.5rem; margin-bottom: 1.25rem; }
       .site-nav a { color: var(--ink); text-decoration: none; padding: 0.4rem 0; border-bottom: 2px solid transparent; }
@@ -369,10 +373,10 @@
       </nav>
       <section class="hero">
         <span class="eyebrow">Offline DNA Teaching Tool</span>
-        <h1>DNA Detective</h1>
+        <h1 class="game-logo"><img src="game_logo.png" alt="DNA Detective" width="840" height="437" /></h1>
         <p>
-          Load a local JSON database, paste a DNA sequence, and compare it against
-          reference records to suggest the closest species and resistance annotation.
+          Choose a patient or paste a DNA sequence, and compare it against reference
+          records to suggest the closest species and resistance annotation.
           Everything runs in your browser with no server or internet connection.
         </p>
       </section>
@@ -381,17 +385,16 @@
         <div class="panel">
           <h2>1. Database and Query</h2>
           <p class="panel-copy">
-            For the most reliable offline experience, use the file picker to open
-            <code>sequence_db.json</code> from this folder. If your browser allows
-            local fetches, the example database can also be auto-loaded.
+            The example database loads automatically. You can also use your own database
+            by choosing a JSON file.
           </p>
 
           <div id="db-status" class="status warn">
-            <strong>No database loaded yet.</strong> Load a local JSON database to begin.
+            <strong>Loading the example database...</strong>
           </div>
 
           <div class="controls">
-            <button id="autoload-btn" class="secondary" type="button">Auto-load example database</button>
+            <button id="autoload-btn" class="secondary" type="button">Use example database</button>
             <label class="file-label" for="db-file">Choose local JSON database</label>
             <input id="db-file" type="file" accept=".json,application/json" />
           </div>
@@ -443,8 +446,9 @@
           <div id="summary-card" class="summary-card">
             <h3>Waiting for a search</h3>
             <p>
-              After you load a database and paste a sequence, the app will estimate the
-              closest species, gene target, and resistance annotation from the top match.
+              After you choose a patient or paste a sequence and run the search, the app will
+              estimate the closest species, gene target, and resistance annotation from the
+              top match.
             </p>
           </div>
 
@@ -464,7 +468,7 @@
 
         <div id="results" class="results"></div>
         <div id="empty-state" class="empty">
-          No results yet. Load a database, paste a sequence, and run the search.
+          No results yet. Choose a patient or paste a sequence, and run the search.
         </div>
       </section>
     </main>
@@ -864,7 +868,7 @@
         elements.inputWarning.className = "status";
         elements.inputWarning.innerHTML = "";
         elements.summaryCard.innerHTML =
-          "<h3>Waiting for a search</h3><p>After you load a database and paste a sequence, the app will estimate the closest species, gene target, and resistance annotation from the top match.</p>";
+          "<h3>Waiting for a search</h3><p>After you choose a patient or paste a sequence and run the search, the app will estimate the closest species, gene target, and resistance annotation from the top match.</p>";
       });
 
       elements.querySequence.addEventListener("input", () => {
@@ -873,6 +877,7 @@
       });
 
       populatePatientSelect();
+      autoloadExampleDatabase();
     </script>
   </body>
 </html>

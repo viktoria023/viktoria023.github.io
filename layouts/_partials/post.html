@@ -1,9 +1,11 @@
 {{- /* Date, pictures and text of one blog post */ -}}
 {{ if not .Date.IsZero }}<p class="date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>{{ end }}
-{{ range .Params.images }}
+{{ with .Params.images }}<div class="photos">
+{{ range . }}
   {{- $alt := .alt }}{{ $link := .link }}
   {{- with $.Resources.Get .file }}
   <p class="photo">{{ with $link }}<a href="{{ . }}">{{ end }}<img src="{{ .RelPermalink }}" alt="{{ $alt }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy">{{ with $link }}</a>{{ end }}</p>
   {{- else }}{{ errorf "Picture %q not found for %s" .file $.File.Path }}{{ end }}
 {{ end }}
+</div>{{ end }}
 {{ .Content }}
