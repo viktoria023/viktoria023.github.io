@@ -1,2 +1,2 @@
 # viktoria023.github.io
-Personal website
+My personal website
