@@ -1,6 +1,6 @@
 {{ define "main" }}
-<article>
+<article class="post">
   <h1>{{ .Title }}</h1>
-  {{ .Content }}
+  {{ partial "post.html" . }}
 </article>
 {{ end }}

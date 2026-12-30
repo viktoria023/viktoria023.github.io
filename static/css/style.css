@@ -52,3 +52,12 @@ footer { margin-top: 3rem; border-top: 1px solid var(--line); color: var(--muted
   .intro { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
   .intro img { width: 170px; height: 170px; }
 }
+
+/* Blog */
+article.post { overflow-wrap: anywhere; }
+article.post + article.post { margin-top: 3rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+.post h2 { margin-bottom: .25rem; }
+.post h2 a { color: inherit; text-decoration: none; }
+.post h2 a:hover { color: var(--accent); }
+.date { margin: 0 0 1rem; color: var(--muted); font-size: .95rem; }
+.photo img { display: block; width: auto; height: auto; max-width: 100%; max-height: 26rem; border-radius: 6px; }

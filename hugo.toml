@@ -26,5 +26,5 @@ disableKinds = ["taxonomy", "term", "rss"]
 
 [[menus.main]]
   name = "Blog"
-  url = "/blog/"   # any news
+  pageRef = "/blog"   # posts live in content/blog/
   weight = 3
