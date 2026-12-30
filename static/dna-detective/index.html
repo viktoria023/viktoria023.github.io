@@ -27,7 +27,7 @@
       * { box-sizing: border-box; }
       body { margin: 0; min-height: 100vh; background: var(--backdrop); color: var(--navy); font: 1.0625rem/1.45 "Jost", "Avenir Next", sans-serif; }
       h1, h2, h3, p, ul { margin: 0; }
-      button, select, textarea { font: inherit; color: inherit; }
+      button, select { font: inherit; color: inherit; }
       :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 
       /* Website tabs */
@@ -131,15 +131,10 @@
       summary { cursor: pointer; font-weight: 600; color: var(--blue); }
       .small { font-size: 0.95rem; }
 
-      /* Extra tools under the board */
-      .tools { padding: 0.8rem 1.25rem 1rem; border-top: 4px solid var(--navy); }
-      .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2.5rem; margin-top: 0.8rem; }
-      .tools h3 { font-size: 1.1rem; font-weight: 600; }
-      .tools textarea { display: block; width: 100%; min-height: 96px; margin: 0.5rem 0; padding: 0.5rem; border: 2px solid var(--navy); font: 0.9rem/1.4 ui-monospace, Consolas, monospace; }
+      /* Small buttons */
       .plain { display: inline-block; margin: 0.4rem 0.5rem 0 0; padding: 0.3rem 0.8rem; border: 2px solid var(--navy); background: #fff; font-weight: 600; cursor: pointer; }
       .plain:hover { background: var(--yellow); }
-      .plain:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
-      .plain input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+      .plain:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
       .fine { width: min(1180px, 100% - 2rem); margin: 0 auto 2rem; font-size: 0.95rem; }
 
       @media (max-width: 1200px) {
@@ -166,7 +161,6 @@
         .corridor { padding: 0.6rem 1rem; border-bottom: 2px solid var(--wall); }
         .drugs { padding: 0.9rem 0.75rem; }
         .drugs th, .drugs td { padding: 0.28rem 0.2rem; font-size: 0.82rem; }
-        .tools-grid { grid-template-columns: 1fr; }
         .lab { scroll-margin-top: 0.5rem; }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -217,25 +211,6 @@
         </section>
       </div>
 
-      <details class="tools">
-        <summary>More lab tools</summary>
-        <div class="tools-grid">
-          <div>
-            <h3>Test your own DNA sequence</h3>
-            <textarea id="own-sequence" spellcheck="false" aria-label="Your own DNA sequence" placeholder="Paste DNA here, for example ATGAAAAAGATAAAAATTGTT..."></textarea>
-            <p class="small">Use the letters A, C, G, T and N. Spaces and FASTA headers are removed for you.</p>
-            <button id="own-btn" class="plain" type="button">Load into sequencer</button>
-          </div>
-          <div>
-            <h3>Database</h3>
-            <p id="db-status" role="status">Loading the example database...</p>
-            <label class="plain">Choose a JSON file<input id="db-file" type="file" accept=".json,application/json" /></label>
-            <button id="example-btn" class="plain" type="button">Use example database</button>
-            <h3 style="margin-top: 1rem">Start again</h3>
-            <button id="reset-btn" class="plain" type="button">Clear all results</button>
-          </div>
-        </div>
-      </details>
     </main>
     <p class="fine">
       The patients are fictional. The game compares short DNA pieces (k-mers) to teach how
@@ -293,8 +268,8 @@
             "ATGTTTGTTTTTCTTGTTTTATTGCCACTAGTCTCTAGTCAGTGTGTTAATCTTACAACCAGAACTCAATTACCCCCTGCATACACTAATTCTTTCACACGTGGTGTTTATTACCCTGACAAAGTTTTCAGATCCTCAGTTTTACATTCAACTCAGGACTTGTTCTTACCTTTCTTTTCCAATGTTACTTGGTTCCATGCTATACATGTCTCTGGGACCAATGGTACTAAGAGGTTTGATAACCCTGTCCTACCATTTAATGATGGTGTTTATTTTGCTTCCACTGAGAAGTCTAACATAATAAGAGGCTGGATTTTTGGTACTACTTTAGATTCGAAGACCCAGTCCCTACTTATTGTTAATAACGCTACTAATGTTGTTATTAAAGTCTGTGAATTTCAATTTTGTAATGATCCATTTTTGGGTGTTTATTACCACAAAAACAACAAAAGTTGGATGGAAAGTGAGTTCAGAGTTTATTCTAGTGCGAATAATTGCACTTTTGAATATGTCTCTCAGCCTTTTCTTATGGACCTTGAAGGAAAACAGGGTAATTTCAAAAATCTTAGGGAATTTGTGTTTAAGAATATTGATGGTTATTTTAAAATATATTCTAAGCACACGCCTATTAATTTAGTGCGTGATCTCCCTCAGGGTTTTTCGGCTTTAGAACCATTGGTAGATTTGCCAATAGGTATTAACATCACTAGGTTTCAAACTTTACTTGCTTTACATAGAAGTTATTTGACTCCTGGTGATTCTTCTTCAGGTTGGACAGCTGGTGCTGCAGCTTATTATGTGGGTTATCTTCAACCTAGGACTTTTCTATTAAAATATAATGAAAATGGAACCATTACAGATGCTGTAGACTGTGCACTTGACCCTCTCTCAGAAACAAAGTGTACGTTGAAATCCTTCACTGTAGAAAAAGGAATCTATCAAACTTCTAACTTTAGAGTCCAACCAACAGAATCTATTGTTAGATTTCCTAATATTACAAACTTGTGCCCTTTTGGTGAAGTTTTTAACGCCACCAGATTTGCATCTGTTTATGCTTGGAACAGGAAGAGAATCAGCAACTGTGTTGCTGATTATTCTGTCCTATATAATTCCGCATCATTTTCCACTTTTAAGTGTTATGGAGTGTCTCCTACTAAATTAAATGATCTCTGCTTTACTAATGTCTATGCAGATTCATTTGTAATTAGAGGTGATGAAGTCAGACAAATCGCTCCAGGGCAAACTGGAAAGATTGCTGATTATAATTATAAATTACCAGATGATTTTACAGGCTGCGTTATAGCTTGGAATTCTAACAATCTTGATTCTAAGGTTGGTGGTAATTATAATTACCTGTATAGATTGTTTAGGAAGTCTAATCTCAAACCTTTTGAGAGAGATATTTCAACTGAAATCTATCAGGCCGGTAGCACACCTTGTAATGGTGTTGAAGGTTTTAATTGTTACTTT",
         },
         {
-          id: "ian",
-          name: "Ian",
+          id: "isla",
+          name: "Isla",
           sequence:
             "TACCTCAAACTGCGCGGCTGTGTTATAATTTGCGACCTTTGAATCCGGGATACAGTAGAGGGATAGCGGTTAGATGAGCGACCTTGCGAGAGAAATTACACCGGTCAACATTGAGGAAGAGCTGAAGAGCTCCTATCTGGATTATGCGATGTCGGTCATTGTTGGCCGTGCGCTGCCAGATGTCCGAGATGGCCTGAAGCCGGTACACCGTCGCGTACTTTACGCCATGAACGTACTAGGCAATGACTGGAACAAAGCCTATAAAAAATCTGCCCGTGTCGTTGGTGACGTAATCGGTAAATACCATCCCCATGGTGACTCGGCGGTCTATGACACGATCGTCCGCATGGCGCAGCCATTCTCGCTGCGTTATATGCTGGTAGACGGTCAGGGTAACTTCGGTTCTATCGACGGCGACTCTGCGGCGGCAATGCGTTATACGGAAATCCGTCTGGCGAAAATTGCCCATGAACTGATGGCCGATCTCGAAAAAGAGACGGTCGATTTCGTTGATAACTATGACGGCACGGAAAAAATTCCGGACGTCATGCCAACCAAAATTCCTAACCTGCTGGTGAACGGTTCTTCCGGTATCGCCGTAGGTATGGCAACCAACATCCCGCCGCACAACCTGACGGAAGTCATCAACGGTTGTCTGGCGTATATTGATGATGAAGACATCAGCATTGAAGGGCTGATGGAACACATCCCGGGGCCGGACTTCCCGACGGCGGCAATCATTAACGGTCGTCGCGGTATTGAAGAAGCTTACCGTACCGGTCGCGGCAAGGTGTATATCCGCGCTCGCGCAGAAGTGGAAGTTGACGCCAAAACCGGTCGTGAAACCATTATCGTCCACGAAATTCCGTATCAGGTAAACAAAGCGCGCCTGATCGAGAAGATTGCGGAACTGGTAAAAGAAAAACGCGTGGAAGGCATCAGCGCGCTGCGTGACGAGTCTGACAAAGACGGTATGCGCATCGTGATTGAAGTGAAACGCGATGCGGTCGGTGAAGTTGTGCTCAACAACCTCTACTCCCAGACCCAGTTGCAGGTTTCTTTCGGTATCAACATGGTGGCATTGCACCATGGTCAGCCGAAGATCATGAACCTGAAAGACATCATCGCGGCGTTTGTTCGTCACCGCCGTGAAGTGGTGACCCGTCGTACTATTTTCGAACTGCGTAAAGCTCGCGATCGTGCTCATATCCTTGAAGCATTAGCCGTGGCGCTGGCGAACATCGACCCGATCATCGAACTGATCCGTCATGCGCCGACGCCTGCAGAAGCGAAAACTGCGCTGGTTGCTAATCCGTGGCAGCTGGGCAACGTTGCCGCGATGCTCGAACGTGCTGGCGACGATGCTGCGCGTCCGGAATGGCTGGAGCCAGAGTTCGGCGTGCGTGATGGTCTGTACTACCTGACCGAACAGCAAGCTCAGGCGATTCTGGATCTGCGTTTGCAGAAACTGACCGGTCTTGAGCACGAAAAACTGCTCGACGAATACAAAGAGCTGCTGGATCAGATCGCGGAACTGTTGCGTATTCTTGGTAGCGCCGATCGTCTGATGGAAGTGATCCGTGAAGAGCTGGAGCTGGTTCGTGAACAGTTCGGTGACAAACGTCGTACTGAAATCACCGCCAACAGCGCAGACATCAACCTGGAAGATCTGATCACCCAGGAAGATGTGGTCGTGACGCTCTCTCACCAGGGCTACGTTAAGTATCAGCCGCTTTCTGAATACGAAGCGCAGCGTCGTGGCGGGAAAGGTAAATCTGCCGCACGTATTAAAGAAGAAGACTTTATCGACCGACTGCTGGTGGCGAACACTCACGACCATATTCTGTGCTTCTCCAGCCGTGGTCGCGTCTATTCGATGAAAGTTTATCAGTTGCCGGAAGCCACTCGTGGCGCGCGCGGTCGTCCGATCGTCAACCTGCTGCCGCTGGAGCAGGACGAACGTATCACTGCGATCCTGCCAGTGACCGAGTTTGAAGAAGGCGTGAAAGTCTTCATGGCGACCGCTAACGGTACCGTGAAGAAAACTGTCCTCACCGAGTTCAACCGTCTGCGTACCGCCGGTAAAGTGGCGATCAAACTGGTTGACGGCGATGAGCTGATCGGCGTTGACCTGACCAGCGGCGAAGACGAAGTAATGCTGTTCTCCGCTGAAGGTAAAGTGGTGCGCTTTAAAGAGTCTTCTGTCCGTGCGATGGGCTGCAACACCACCGGTGTTCGCGGTATTCGCTTAGGTGAAGGCGATAAAGTCGTCTCTCTGATCGTGCCTCGTGGCGATGGCGCAATCCTCACCGCAACGCAAAACGGTTACGGTAAACGTACCGCAGTGGCGGAATACCCAACCAAGTCGCGTGCGACGAAAGGGGTTATCTCCATCAAGGTTACCGAACGTAACGGTTTAGTTGTTGGCGCGGTACAGGTAGATGACTGCGACCAGATCATGATGATCACCGATGCCGGTACGCTGGTACGTACTCGCGTTTCGGAAATCAGCATCGTGGGCCGTAACACCCAGGGCGTGATCCTCATCCGTACTGCGGAAGATGAAAACGTAGTGGGTCTGCAACGTGTTGCTGAACCGGTTGACGAGGAAGATCTGGATACCATCGACGGCAGTGCCGCGGAAGGGGACGATGAAATCGCTCCGGAAGTGGACGTTGACGACGAGCCAGAAGAAGAATAA",
         },
@@ -309,7 +284,7 @@
       // The ward plan. Beds hold a patient id from the list above, or null if empty.
       const rooms = [
         ["alice", null], ["bob", "charlie"], ["dylan", null], ["emma", null],
-        ["filip", null], ["gilian", "henry"], ["ian", null], ["julian", null],
+        ["filip", null], ["gilian", "henry"], ["isla", null], ["julian", null],
       ];
 
       // Drug overview, shown as a table and in the treatment menu
@@ -333,7 +308,7 @@
         filip: { drug: NONE, why: "The sample only contains human DNA, so there is no sign of an infection to treat." },
         gilian: { drug: "ceftolozane-tazobactam", why: "These bacteria resist cephalosporin, so the other P. aeruginosa drug is needed, even though it has more side effects." },
         henry: { drug: NONE, why: "This is a virus, and antibiotics do not work against viruses." },
-        ian: { drug: "levofloxacin (quinolone)", why: "No resistance was found, so the more effective drug is the best choice. Both E. coli drugs have high side effects." },
+        isla: { drug: "levofloxacin (quinolone)", why: "No resistance was found, so the more effective drug is the best choice. Both E. coli drugs have high side effects." },
         julian: { drug: "cephalosporin", why: "No resistance was found, so the drug with few side effects and high effectiveness is the best choice." },
       };
 
@@ -342,7 +317,7 @@
       const bonusWhy = "Bob and Charlie share a room, and their <em>E. coli</em> carry the same resistance mutation. One probably passed the infection on to the other.";
 
       const $ = (id) => document.getElementById(id);
-      const state = { db: null, sample: null, solved: new Map(), treated: new Set(), example: false, busy: false, pair: null, bonusSolved: false };
+      const state = { db: null, sample: null, solved: new Map(), treated: new Set(), busy: false, pair: null, bonusSolved: false };
       const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       /* ---------- Sequence matching ---------- */
@@ -589,10 +564,8 @@
 
       /* ---------- Treatment ---------- */
 
-      // Only the patients in the example database have a known right answer
       function treatmentForm() {
-        const { id, name } = state.sample;
-        if (!id || !state.example) return "";
+        const { name } = state.sample;
         const options = [...drugs.map((d) => d.name), NONE].map((drug) => `<option>${drug}</option>`).join("");
         return `<form id="treat" class="treat"><label for="drug">Choose a treatment for ${escapeHtml(name)}</label>
           <div><select id="drug" required><option value="">Select...</option>${options}</select><button class="plain" type="submit">Treat</button></div>
@@ -718,21 +691,14 @@
         refresh();
       }
 
-      function useDatabase(payload, label, isExample = false) {
-        state.db = validateDatabase(payload);
-        state.example = isExample;
-        startAgain();
-        $("db-status").textContent = `${payload.records.length} records loaded from ${label}.`;
-      }
-
-      async function loadExampleDatabase() {
+      async function loadDatabase() {
         try {
           const response = await fetch("./sequence_db.json");
           if (!response.ok) throw new Error("HTTP " + response.status);
-          useDatabase(await response.json(), "sequence_db.json", true);
+          state.db = validateDatabase(await response.json());
+          refresh();
         } catch (error) {
-          $("db-status").textContent = "The example database could not be loaded.";
-          warn("The database could not be loaded. Reload the page, or choose sequence_db.json under More lab tools.");
+          warn("The database could not be loaded. Please reload the page.");
         }
       }
 
@@ -763,27 +729,9 @@
         giveAdvice(id, choice);
         refresh();
       });
-      $("own-btn").addEventListener("click", () => {
-        if (state.busy) return;
-        loadSample(null, "Your own sample", $("own-sequence").value);
-        $("lab").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "nearest" });
-      });
-      $("example-btn").addEventListener("click", loadExampleDatabase);
-      $("reset-btn").addEventListener("click", startAgain);
-      $("db-file").addEventListener("change", async (event) => {
-        const [file] = event.target.files || [];
-        if (!file) return;
-        try {
-          useDatabase(JSON.parse(await file.text()), file.name);
-        } catch (error) {
-          $("db-status").textContent = "That file could not be used. Please choose a valid JSON database.";
-        }
-        event.target.value = "";
-      });
-
       drawWard();
       startAgain();
-      loadExampleDatabase();
+      loadDatabase();
     </script>
   </body>
 </html>
