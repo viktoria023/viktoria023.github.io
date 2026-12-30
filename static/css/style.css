@@ -32,6 +32,7 @@ header {
 .logo img { display: block; }
 nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 nav a { color: var(--text); text-decoration: none; padding: .4rem 0; border-bottom: 2px solid transparent; }
+nav .arrow { margin-left: .2em; font-size: .8em; }
 nav a:hover, nav a[aria-current] { color: var(--accent); border-color: var(--accent); }
 
 a { color: var(--accent); }

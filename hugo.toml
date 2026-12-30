@@ -15,7 +15,7 @@ disableKinds = ["taxonomy", "term", "rss"]
 [[menus.main]]
   name = "CV"
   url = "/cv.pdf"   # file lives in static/
-  weight = 2
+  weight = 10   # highest number = far right corner
   [menus.main.params]
     newTab = true
 

@@ -5,7 +5,7 @@ bannerText: "Tackling Antimicrobial Resistance"
 
 # --- Name, one-line summary, picture, links ---
 title: "Viktoria Brunner"
-tagline: ""postdoctoral researcher and bioinformatician at the University of Oxford"
+tagline: "postdoctoral researcher and bioinformatician at the University of Oxford"
 photo: "/images/profile.jpg"        # file lives in static/images/
 photoAlt: "Portrait of Viktoria Brunner"
 links:

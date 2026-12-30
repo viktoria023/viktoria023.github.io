@@ -355,6 +355,7 @@
       /* Website tabs */
       .site-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 1.5rem; margin-bottom: 1.25rem; }
       .site-nav a { color: var(--ink); text-decoration: none; padding: 0.4rem 0; border-bottom: 2px solid transparent; }
+      .site-nav .arrow { margin-left: 0.2em; font-size: 0.8em; }
       .site-nav a:hover, .site-nav a[aria-current] { color: var(--accent); border-color: var(--accent); }
     </style>
   </head>
@@ -362,9 +363,9 @@
     <main class="shell">
       <nav class="site-nav" aria-label="Main">
         <a href="/">Home</a>
-        <a href="/cv.pdf" target="_blank" rel="noopener">CV</a>
         <a href="/blog/">Blog</a>
         <a href="/dna-detective/" aria-current="page">DNA Detective</a>
+        <a href="/cv.pdf" target="_blank" rel="noopener">CV<span class="arrow" aria-hidden="true">&#8599;&#65038;</span></a>
       </nav>
       <section class="hero">
         <span class="eyebrow">Offline DNA Teaching Tool</span>
