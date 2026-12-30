@@ -25,6 +25,7 @@ header, main, footer {
 header {
   /* full width, so the line below runs across the whole window */
   max-width: none;
+  padding-block: .75rem;
   padding-inline: max(1.25rem, (100% - var(--page-width)) / 2 + 1.25rem);
   border-bottom: 1px solid var(--line);
   display: flex;
@@ -35,7 +36,7 @@ header {
 }
 /* The logo sits at the left edge of the window, outside the text column */
 .logo { margin-left: calc(-1 * max(0px, (100vw - var(--page-width)) / 2)); }
-.logo img { display: block; width: 88px; height: 88px; }
+.logo img { display: block; width: 72px; height: 72px; }
 nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 nav a { color: var(--text); text-decoration: none; padding: .4rem 0; border-bottom: 2px solid transparent; }
 /* The CV tab sits apart from the others: halfway between the text column and the window edge.
@@ -112,8 +113,8 @@ article.post + article.post { margin-top: 3rem; padding-top: .5rem; border-top: 
 
 /* Blog: the logo stays in view while scrolling, as a way back to the home page */
 @media (min-width: 79rem) {
-  .blog header { min-height: calc(88px + 2.5rem); }
-  .blog .logo { position: fixed; top: 1.25rem; left: 1.25rem; margin: 0; z-index: 1; }
+  .blog header { min-height: calc(72px + 1.5rem + 1px); }
+  .blog .logo { position: fixed; top: .75rem; left: 1.25rem; margin: 0; z-index: 1; }
   .blog nav { margin-left: auto; }
 }
 /* Not enough room beside the text: keep a slimmer header with the logo and tabs in view */
