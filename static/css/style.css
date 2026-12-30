@@ -72,3 +72,24 @@ article.post + article.post { margin-top: 3rem; padding-top: .5rem; border-top: 
   text-align: center; text-wrap: balance;
   font: 400 clamp(1.25rem, 5vw, 3.75rem)/1.12 var(--heading-font);
 }
+
+/* Papers slideshow */
+.slides {
+  display: flex; margin: 0; padding: 0; list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.slides::-webkit-scrollbar { display: none; }
+.slides:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.slides li { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; padding: 2px; }
+.slides a:focus-visible { outline-offset: -2px; }
+.slides img {
+  display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: contain;
+  background: #fff; border: 1px solid var(--line); border-radius: 6px; margin-bottom: .9rem;
+}
+.paper-title { display: block; line-height: 1.45; }
+.journal { color: var(--muted); font-size: .95rem; }
+.dots { display: flex; justify-content: center; margin-top: .5rem; }
+.dots button { width: 32px; height: 32px; padding: 10px; border: 0; background: none; cursor: pointer; }
+.dots button::before { content: ""; display: block; width: 12px; height: 12px; border-radius: 50%; background: #aaa6b0; }
+.dots button[aria-current]::before { background: var(--accent); }
+.dots button:focus-visible { outline: 2px solid var(--accent); }

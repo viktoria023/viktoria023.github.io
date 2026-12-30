@@ -17,6 +17,22 @@ links:
     url: "mailto:viktoria.brunner@ndm.ox.ac.uk"
   - name: "Twitter"
     url: "https://twitter.com/ViktoriaBrunne1"
+
+# --- Papers slideshow at the bottom of the page, shown in this order ---
+papersTitle: "Main publications"
+papers:
+  - title: "Compensatory mutations are associated with increased *in vitro* growth in resistant clinical samples of *Mycobacterium tuberculosis*"
+    journal: "Microbial Genomics, 2024"
+    image: "/images/papers/microbial-genomics-2024.png"
+    url: "https://doi.org/10.1099/mgen.0.001187"
+  - title: "Subpopulations in clinical samples of *M. tuberculosis* can give rise to rifampicin resistance and shed light on how resistance is acquired"
+    journal: "JAC-Antimicrobial Resistance, 2025"
+    image: "/images/papers/jac-amr-2025.png"
+    url: "https://doi.org/10.1093/jacamr/dlaf175"
+  - title: "Predicting pyrazinamide resistance in *Mycobacterium tuberculosis* using a graph convolutional network"
+    journal: "BMC Microbiology, 2026"
+    image: "/images/papers/bmc-microbiology-2026.jpg"
+    url: "https://doi.org/10.1186/s12866-026-04876-1"
 ---
 
 <!-- Everything below is ordinary text. Edit it freely. -->

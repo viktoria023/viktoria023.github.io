@@ -16,4 +16,26 @@
   </div>
 </section>
 <article>{{ .Content }}</article>
+{{ with .Params.papers }}
+<section class="papers" aria-labelledby="papers-title">
+  <h2 id="papers-title">{{ $.Params.papersTitle }}</h2>
+  <ul class="slides" tabindex="0" aria-label="Papers, scroll sideways for more">
+    {{- range . }}
+    <li>
+      <a href="{{ .url }}">
+        <img src="{{ strings.TrimPrefix "/" .image | relURL }}" alt="">
+        <span class="paper-title">{{ .title | markdownify }}</span>
+      </a>
+      <span class="journal">{{ .journal }}</span>
+    </li>
+    {{- end }}
+  </ul>
+  <div class="dots">
+    {{- range $i, $p := . }}
+    <button type="button" aria-label="Show paper {{ add $i 1 }}"{{ if eq $i 0 }} aria-current="true"{{ end }}></button>
+    {{- end }}
+  </div>
+</section>
+<script src="{{ "js/papers.js" | relURL }}" defer></script>
+{{ end }}
 {{ end }}
