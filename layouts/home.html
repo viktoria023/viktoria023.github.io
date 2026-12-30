@@ -1,3 +1,11 @@
+{{ define "banner" }}
+{{ with .Params.banner }}
+<div class="banner">
+  <img src="{{ strings.TrimPrefix "/" . | relURL }}" alt="" width="2048" height="956">
+  <p>{{ $.Params.bannerText }}</p>
+</div>
+{{ end }}
+{{ end }}
 {{ define "main" }}
 <section class="intro">
   {{ with .Params.photo }}<img src="{{ strings.TrimPrefix "/" . | relURL }}" alt="{{ $.Params.photoAlt }}" width="220" height="220">{{ end }}

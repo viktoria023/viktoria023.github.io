@@ -61,3 +61,13 @@ article.post + article.post { margin-top: 3rem; padding-top: .5rem; border-top: 
 .post h2 a:hover { color: var(--accent); }
 .date { margin: 0 0 1rem; color: var(--muted); font-size: .95rem; }
 .photo img { display: block; width: auto; height: auto; max-width: 100%; max-height: 26rem; border-radius: 6px; }
+
+/* Home page banner */
+.banner { position: relative; background: #f9fbfe; }
+.banner img { display: block; width: 100%; max-width: 80rem; height: auto; aspect-ratio: 3 / 1; object-fit: cover; margin: 0 auto; }
+.banner p {
+  position: absolute; inset: 0; margin: auto;
+  width: min(46%, 36rem); height: fit-content;
+  text-align: center; text-wrap: balance;
+  font: 400 clamp(1.25rem, 5vw, 3.75rem)/1.12 var(--heading-font);
+}

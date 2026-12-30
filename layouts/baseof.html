@@ -10,6 +10,7 @@
 </head>
 <body>
   {{ partial "header.html" . }}
+  {{ block "banner" . }}{{ end }}
   <main>{{ block "main" . }}{{ end }}</main>
   <footer>&copy; {{ now.Year }} {{ site.Title }}</footer>
 </body>
