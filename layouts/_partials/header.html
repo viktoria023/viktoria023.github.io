@@ -1,0 +1,9 @@
+<header>
+  <a class="logo" href="{{ "/" | relURL }}"><img src="{{ "images/logo.png" | relURL }}" alt="{{ site.Title }}, home" width="52" height="52"></a>
+  <nav aria-label="Main">
+    {{- $page := . }}
+    {{- range site.Menus.main }}
+    <a href="{{ .URL }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ end }}{{ if .Params.newTab }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
+    {{- end }}
+  </nav>
+</header>

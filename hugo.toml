@@ -1,0 +1,25 @@
+baseURL = "https://viktoria023.github.io/"
+locale = "en-gb"
+title = "Viktoria Brunner"
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+  description = "Viktoria Brunner, Bioinformatics Engineer at the University of Oxford"
+
+# The tabs at the top of every page. Lower weight = further left.
+[[menus.main]]
+  name = "Home"
+  pageRef = "/"
+  weight = 1
+
+[[menus.main]]
+  name = "CV"
+  url = "/cv.pdf"   # file lives in static/
+  weight = 2
+  [menus.main.params]
+    newTab = true
+
+[[menus.main]]
+  name = "DNA Detective"
+  pageRef = "/dna-detective"
+  weight = 3

@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="intro">
+  {{ with .Params.photo }}<img src="{{ strings.TrimPrefix "/" . | relURL }}" alt="{{ $.Params.photoAlt }}" width="220" height="220">{{ end }}
+  <div>
+    <h1>{{ .Title }}</h1>
+    <p class="tagline">{{ .Params.tagline }}</p>
+    {{ with .Params.links }}<p class="links">{{ range . }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</p>{{ end }}
+  </div>
+</section>
+<article>{{ .Content }}</article>
+{{ end }}
