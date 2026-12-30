@@ -8,7 +8,7 @@
   <link rel="icon" href="{{ "images/logo.png" | relURL }}">
   <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
 </head>
-<body>
+<body{{ if eq .Section "blog" }} class="blog"{{ end }}>
   {{ partial "header.html" . }}
   {{ block "banner" . }}{{ end }}
   <main>{{ block "main" . }}{{ end }}</main>
