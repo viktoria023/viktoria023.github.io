@@ -7,7 +7,7 @@
   <nav aria-label="Main">
     {{- $page := . }}
     {{- range site.Menus.main }}
-    <a href="{{ .URL }}"{{ if or ($page.IsMenuCurrent "main" .) (and (ne .PageRef "/") ($page.HasMenuCurrent "main" .)) }} aria-current="page"{{ end }}{{ if .Params.newTab }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}{{ if .Params.newTab }}<span class="arrow" aria-hidden="true">&#8599;&#65038;</span>{{ end }}</a>
+    <a href="{{ .URL }}"{{ if or ($page.IsMenuCurrent "main" .) (and (ne .PageRef "/") ($page.HasMenuCurrent "main" .)) }} aria-current="page"{{ end }}{{ if .Params.newTab }} class="corner" target="_blank" rel="noopener"{{ end }}>{{ .Name }}{{ if .Params.newTab }}<span class="arrow" aria-hidden="true">&#8599;&#65038;</span>{{ end }}</a>
     {{- end }}
   </nav>
 </header>

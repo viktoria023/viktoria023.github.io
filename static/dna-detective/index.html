@@ -357,20 +357,21 @@
       .game-logo img { width: min(100%, 380px); height: auto; mix-blend-mode: multiply; }
 
       /* Website tabs */
-      .site-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 1.5rem; margin-bottom: 1.25rem; }
+      .site-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 1.5rem; padding: 1.25rem max(1rem, (100% - 1120px) / 2); border-bottom: 1px solid var(--line); }
       .site-nav a { color: var(--ink); text-decoration: none; padding: 0.4rem 0; border-bottom: 2px solid transparent; }
+      .site-nav .corner { position: relative; left: max(0px, (100vw - 1120px) / 4); }
       .site-nav .arrow { margin-left: 0.2em; font-size: 0.8em; }
       .site-nav a:hover, .site-nav a[aria-current] { color: var(--accent); border-color: var(--accent); }
     </style>
   </head>
   <body>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+      <a href="/dna-detective/" aria-current="page">DNA Detective</a>
+      <a href="/cv.pdf" class="corner" target="_blank" rel="noopener">CV<span class="arrow" aria-hidden="true">&#8599;&#65038;</span></a>
+    </nav>
     <main class="shell">
-      <nav class="site-nav" aria-label="Main">
-        <a href="/">Home</a>
-        <a href="/blog/">Blog</a>
-        <a href="/dna-detective/" aria-current="page">DNA Detective</a>
-        <a href="/cv.pdf" target="_blank" rel="noopener">CV<span class="arrow" aria-hidden="true">&#8599;&#65038;</span></a>
-      </nav>
       <section class="hero">
         <span class="eyebrow">Offline DNA Teaching Tool</span>
         <h1 class="game-logo"><img src="game_logo.png" alt="DNA Detective" width="840" height="437" /></h1>

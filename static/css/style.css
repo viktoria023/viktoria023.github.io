@@ -23,6 +23,10 @@ header, main, footer {
   padding: 1.25rem;
 }
 header {
+  /* full width, so the line below runs across the whole window */
+  max-width: none;
+  padding-inline: max(1.25rem, (100% - var(--page-width)) / 2 + 1.25rem);
+  border-bottom: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -34,6 +38,9 @@ header {
 .logo img { display: block; width: 88px; height: 88px; }
 nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 nav a { color: var(--text); text-decoration: none; padding: .4rem 0; border-bottom: 2px solid transparent; }
+/* The CV tab sits apart from the others: halfway between the text column and the window edge.
+   Use "/ 2" for the very edge, or a bigger number to bring it closer in. */
+nav .corner { position: relative; left: max(0px, (100vw - var(--page-width)) / 4); }
 nav .arrow { margin-left: .2em; font-size: .8em; }
 nav a:hover, nav a[aria-current] { color: var(--accent); border-color: var(--accent); }
 
