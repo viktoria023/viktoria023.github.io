@@ -141,7 +141,10 @@
       .bonus { margin-top: 0.9rem; padding: 0.6rem 0.8rem; background: var(--yellow); font-weight: 500; }
       .bonus .plain { margin-top: 0.5rem; }
       .bonus .plain:hover { background: var(--navy); color: #fff; }
-      .pairing .corridor { min-height: 76px; background: var(--yellow); }
+      .pairing .corridor { flex-wrap: wrap; gap: 0.3rem 1rem; min-height: 76px; background: var(--yellow); }
+      .corridor .plain { margin: 0; }
+      .corridor .plain:hover { background: var(--navy); color: #fff; }
+      .corridor .plain[hidden] { display: none; }
       .bonus ul { margin-top: 0.3rem; }
       summary { cursor: pointer; font-weight: 600; color: var(--blue); }
       .small { font-size: 0.95rem; }
@@ -357,7 +360,7 @@
       const bonusWhy = "Bob and Charlie share a room, and their <em>E. coli</em> carry the same resistance mutation. One probably passed the infection on to the other.";
 
       const $ = (id) => document.getElementById(id);
-      const state = { db: null, sample: null, solved: new Map(), treated: new Set(), sampled: new Set(), busy: false, pair: null, bonusSolved: false };
+      const state = { db: null, sample: null, solved: new Map(), treated: new Set(), sampled: new Set(), busy: false, pair: null, pairConfirmed: false, bonusSolved: false };
       const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       /* ---------- Sequence matching ---------- */
@@ -514,7 +517,7 @@
       function drawWard() {
         let html = "";
         rooms.forEach((beds, index) => {
-          if (index === 4) html += `<div class="corridor"><span id="hint" aria-live="polite"></span></div>`;
+          if (index === 4) html += `<div class="corridor"><span id="hint" aria-live="polite"></span><button id="confirm-pair" class="plain" type="button" hidden>Confirm</button></div>`;
           html += `<section class="room${index > 3 ? " lower" : ""}">${door}<h2>Room ${index + 1}</h2><div class="beds">`;
           beds.forEach((id) => {
             const patient = patientSequences.find((entry) => entry.id === id);
@@ -545,6 +548,7 @@
         $("progress-text").textContent = `${count} of ${total} patients treated`;
         $("pips").innerHTML = patientSequences.map((_, i) => `<i class="${i < count ? "done" : ""}"></i>`).join("");
         $("ward").classList.toggle("pairing", Boolean(state.pair));
+        $("confirm-pair").hidden = state.pair?.length !== 2 || state.pairConfirmed;
         if (state.pair) $("hint").innerHTML = pairMessage();
         else $("hint").textContent = count === total
           ? "All patients treated. Well done, detective!"
@@ -654,6 +658,7 @@
 
       function showBonusOnly() {
         state.pair = [];
+        state.pairConfirmed = false;
         clearLab(`<div class="bonus">${bonusBox()}</div>`);
         refresh();
       }
@@ -664,24 +669,40 @@
         $("ward").focus({ preventScroll: true });
       }
 
-      // Choosing a bed also shows that patient's lab report, with the question below it
+      // Choosing a bed also shows that patient's lab report, with the question below it.
+      // Until the choice is confirmed, clicking a chosen bed undoes it and a third bed replaces the second.
       function pickForBonus(id) {
-        if (state.pair.length === 1 && state.pair[0] === id) {
+        const chosen = state.pairConfirmed ? [] : state.pair;
+        const undo = chosen.includes(id);
+        const pair = undo ? chosen.filter((other) => other !== id) : [...chosen.slice(0, 1), id];
+        if (!pair.length) {
           showBonusOnly();
           return;
         }
-        state.pair = state.pair.length === 1 ? [...state.pair, id] : [id];
-        if (isBonusPair()) state.bonusSolved = true;
-        openPatient(id);
-        if (state.pair.length === 2) document.querySelector(".corridor").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "nearest" });
+        state.pair = pair;
+        state.pairConfirmed = false;
+        openPatient(pair[pair.length - 1]);
+        if (pair.length === 2) showCorridor();
       }
 
-      const isBonusPair = () => state.pair?.length === 2 && bonusPair.every((id) => state.pair.includes(id));
+      function confirmPair() {
+        state.pairConfirmed = true;
+        if (isBonusPair()) state.bonusSolved = true;
+        if ($("bonus")) $("bonus").innerHTML = bonusBox();
+        refresh();
+        $("ward").focus({ preventScroll: true });
+        showCorridor();
+      }
+
+      const showCorridor = () => document.querySelector(".corridor").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "nearest" });
+      const isBonusPair = () => bonusPair.every((id) => state.pair.includes(id));
+      const pairSolved = () => Boolean(state.pair) && state.pairConfirmed && isBonusPair();
 
       function pairMessage() {
         const [a, b] = state.pair;
         if (!a) return "Who passed on an infection? Click two beds.";
         if (!b) return `${nameOf(a)} and who else? Click a second bed.`;
+        if (!state.pairConfirmed) return `${nameOf(a)} and ${nameOf(b)}: is that your answer?`;
         if (isBonusPair()) return `<strong>Correct!</strong> ${bonusWhy}`;
         return `<strong>Not quite.</strong> ${pairHint(a, b)} Click two other beds.`;
       }
@@ -761,9 +782,13 @@
       }
 
       $("ward").addEventListener("click", (event) => {
+        if (event.target.closest("#confirm-pair")) {
+          confirmPair();
+          return;
+        }
         const bed = event.target.closest("button.bed");
         if (!bed || state.busy) return;
-        if (state.pair && !isBonusPair()) {
+        if (state.pair && !pairSolved()) {
           pickForBonus(bed.dataset.patient);
           return;
         }
